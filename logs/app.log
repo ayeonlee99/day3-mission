@@ -1,0 +1,94 @@
+2026-01-16 16:44:13,643 | INFO | uvicorn.error | Started server process [93250]
+2026-01-16 16:44:13,643 | INFO | uvicorn.error | Waiting for application startup.
+2026-01-16 16:44:13,708 | INFO | uvicorn.error | Application startup complete.
+2026-01-16 16:45:07,711 | INFO | uvicorn.access | 127.0.0.1:62385 - "GET /todos HTTP/1.1" 200
+2026-01-16 16:45:42,607 | INFO | uvicorn.access | 127.0.0.1:62412 - "GET /todos HTTP/1.1" 200
+2026-01-16 16:48:10,069 | ERROR | root | 제목이 없는 할 일 생성 시도: content missing
+2026-01-16 16:48:10,071 | INFO | uvicorn.access | 127.0.0.1:62518 - "POST /todos HTTP/1.1" 400
+2026-01-16 16:48:48,613 | INFO | uvicorn.access | 127.0.0.1:62547 - "POST /todos HTTP/1.1" 500
+2026-01-16 16:48:48,614 | ERROR | uvicorn.error | Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/miniconda3/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/miniconda3/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/applications.py", line 1135, in __call__
+    await super().__call__(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/routing.py", line 115, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/routing.py", line 101, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/routing.py", line 355, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/miniconda3/lib/python3.13/site-packages/fastapi/routing.py", line 243, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayeon/Documents/workspace/upstage_project/day3-mission/mission_main.py", line 98, in create_todo
+    body = await request.json()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/starlette/requests.py", line 251, in json
+    self._json = json.loads(body)
+                 ~~~~~~~~~~^^^^^^
+  File "/opt/miniconda3/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/miniconda3/lib/python3.13/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 10 (char 9)
+2026-01-16 16:49:07,755 | INFO | root | 새로운 할 일 생성 완료: ID 2
+2026-01-16 16:49:07,758 | INFO | uvicorn.access | 127.0.0.1:62565 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:25,048 | INFO | root | 새로운 할 일 생성 완료: ID 3
+2026-01-16 16:49:25,052 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:25,860 | INFO | root | 새로운 할 일 생성 완료: ID 4
+2026-01-16 16:49:25,861 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:26,567 | INFO | root | 새로운 할 일 생성 완료: ID 5
+2026-01-16 16:49:26,568 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:27,282 | INFO | root | 새로운 할 일 생성 완료: ID 6
+2026-01-16 16:49:27,283 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:28,024 | INFO | root | 새로운 할 일 생성 완료: ID 7
+2026-01-16 16:49:28,025 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:28,758 | INFO | root | 새로운 할 일 생성 완료: ID 8
+2026-01-16 16:49:28,759 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:29,443 | INFO | root | 새로운 할 일 생성 완료: ID 9
+2026-01-16 16:49:29,444 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:49:30,055 | INFO | root | 새로운 할 일 생성 완료: ID 10
+2026-01-16 16:49:30,056 | INFO | uvicorn.access | 127.0.0.1:62591 - "POST /todos HTTP/1.1" 200
+2026-01-16 16:54:39,360 | INFO | uvicorn.error | Shutting down
+2026-01-16 16:54:39,468 | INFO | uvicorn.error | Waiting for application shutdown.
+2026-01-16 16:54:39,470 | INFO | uvicorn.error | Application shutdown complete.
+2026-01-16 16:54:39,470 | INFO | uvicorn.error | Finished server process [93250]
